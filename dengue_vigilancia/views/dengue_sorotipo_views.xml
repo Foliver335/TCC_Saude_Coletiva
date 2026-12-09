@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_sorotipo_view_list" model="ir.ui.view">
+        <field name="name">dengue.sorotipo.list</field>
+        <field name="model">dengue.sorotipo</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="ano" options="{'format': false}" />
+                <field name="uf" />
+                <field name="sorotipo" />
+                <field name="casos" sum="Total" />
+            </list>
+        </field>
+    </record>
+
+    <record id="dengue_sorotipo_view_pivot" model="ir.ui.view">
+        <field name="name">dengue.sorotipo.pivot</field>
+        <field name="model">dengue.sorotipo</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="ano" type="row" />
+                <field name="sorotipo" type="col" />
+                <field name="casos" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="dengue_sorotipo_view_search" model="ir.ui.view">
+        <field name="name">dengue.sorotipo.search</field>
+        <field name="model">dengue.sorotipo</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ano" />
+                <field name="uf" />
+                <field name="sorotipo" />
+                <group>
+                    <filter
+                        name="grupo_ano"
+                        string="Ano"
+                        context="{'group_by': 'ano'}"
+                    />
+                    <filter
+                        name="grupo_regiao"
+                        string="Região"
+                        context="{'group_by': 'regiao'}"
+                    />
+                    <filter name="grupo_uf" string="UF" context="{'group_by': 'uf'}" />
+                    <filter
+                        name="grupo_sorotipo"
+                        string="Sorotipo"
+                        context="{'group_by': 'sorotipo'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dengue_sorotipo_action" model="ir.actions.act_window">
+        <field name="name">Sorotipos</field>
+        <field name="res_model">dengue.sorotipo</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+</odoo>

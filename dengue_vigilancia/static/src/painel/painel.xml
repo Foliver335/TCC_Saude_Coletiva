@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="dengue_vigilancia.Painel">
+        <div class="o_dengue_vigilancia_painel d-flex flex-column h-100 bg-view">
+            <div class="d-flex flex-wrap align-items-center gap-2 p-2 border-bottom">
+                <div class="btn-group" role="tablist">
+                    <button
+                        t-foreach="abas"
+                        t-as="aba"
+                        t-key="aba.id"
+                        type="button"
+                        class="btn"
+                        t-att-class="state.aba === aba.id ? 'btn-primary' : 'btn-secondary'"
+                        t-on-click="() => this.state.aba = aba.id"
+                        t-esc="aba.nome"
+                    />
+                </div>
+                <label class="mb-0" for="o_dengue_ano">Ano</label>
+                <select
+                    id="o_dengue_ano"
+                    class="form-select w-auto"
+                    t-model.number="state.ano"
+                >
+                    <option
+                        t-foreach="state.anos"
+                        t-as="ano"
+                        t-key="ano"
+                        t-att-value="ano"
+                        t-esc="ano"
+                    />
+                </select>
+                <label class="mb-0" for="o_dengue_local">Local</label>
+                <select
+                    id="o_dengue_local"
+                    class="form-select w-auto"
+                    t-model="state.local"
+                >
+                    <option
+                        t-foreach="state.locais"
+                        t-as="local"
+                        t-key="local[0]"
+                        t-att-value="local[0]"
+                        t-esc="local[1]"
+                    />
+                </select>
+                <t t-if="state.aba === 'mapa'">
+                    <select
+                        class="form-select w-auto"
+                        aria-label="Indicador"
+                        t-model="state.indicador"
+                    >
+                        <option
+                            t-foreach="state.indicadores"
+                            t-as="ind"
+                            t-key="ind[0]"
+                            t-att-value="ind[0]"
+                            t-esc="ind[1]"
+                        />
+                    </select>
+                    <a
+                        class="btn btn-link"
+                        t-att-href="urlGeojson"
+                    >Baixar GeoJSON (QGIS)</a>
+                </t>
+            </div>
+            <iframe
+                t-if="state.ano"
+                t-att-src="urlPainel"
+                class="flex-grow-1 w-100 border-0"
+                title="Painel de dengue"
+            />
+            <div t-else="" class="p-4 text-muted">
+                Nenhum ano importado. Use Dados &gt; Importações.
+            </div>
+        </div>
+    </t>
+</templates>

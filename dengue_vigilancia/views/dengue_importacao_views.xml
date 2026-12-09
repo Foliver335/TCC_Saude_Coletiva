@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_importacao_view_list" model="ir.ui.view">
+        <field name="name">dengue.importacao.list</field>
+        <field name="model">dengue.importacao</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="ano" options="{'format': false}" />
+                <field
+                    name="state"
+                    widget="badge"
+                    decoration-success="state == 'concluida'"
+                    decoration-danger="state == 'erro'"
+                />
+                <field name="lidos" />
+                <field name="provaveis" />
+                <field name="obitos" />
+                <field name="duplicidades" />
+                <field name="divergencias" />
+                <field name="duracao" />
+                <field name="executada_em" />
+            </list>
+        </field>
+    </record>
+
+    <record id="dengue_importacao_view_form" model="ir.ui.view">
+        <field name="name">dengue.importacao.form</field>
+        <field name="model">dengue.importacao</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button
+                        name="action_enfileirar"
+                        type="object"
+                        string="Importar em segundo plano"
+                        class="btn-primary"
+                        invisible="state == 'fila'"
+                    />
+                    <field name="state" widget="statusbar" />
+                </header>
+                <sheet>
+                    <group>
+                        <group string="Origem">
+                            <field name="ano" options="{'format': false}" />
+                            <field name="origem" />
+                            <field name="ufs_piloto" />
+                            <field name="excluir_duplicidades" />
+                            <field name="atualizar_periodicamente" />
+                        </group>
+                        <group string="Resultado">
+                            <field name="executada_em" />
+                            <field name="duracao" />
+                            <field name="lidos" />
+                            <field name="descartados" />
+                            <field name="provaveis" />
+                            <field name="obitos" />
+                            <field name="duplicidades" />
+                            <field name="divergencias" />
+                            <field name="sem_municipio" />
+                        </group>
+                    </group>
+                    <field name="mensagem" invisible="not mensagem" />
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dengue_importacao_action" model="ir.actions.act_window">
+        <field name="name">Importações</field>
+        <field name="res_model">dengue.importacao</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

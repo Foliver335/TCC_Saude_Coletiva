@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo noupdate="1">
+    <record id="tarefa_u1" model="dengue.tarefa">
+        <field name="name">U1</field>
+        <field
+            name="descricao"
+        >Filtrar os registros por ano e agrupá-los por região e UF, e informar o total de casos prováveis de uma UF indicada pelo pesquisador</field>
+        <field name="tempo_alvo">3</field>
+    </record>
+    <record id="tarefa_u2" model="dengue.tarefa">
+        <field name="name">U2</field>
+        <field
+            name="descricao"
+        >Localizar, em um registro indicado, a incidência, a letalidade e a proporção de confirmação laboratorial</field>
+        <field name="tempo_alvo">3</field>
+    </record>
+    <record id="tarefa_u3" model="dengue.tarefa">
+        <field name="name">U3</field>
+        <field
+            name="descricao"
+        >Abrir o gráfico de linha por semana e identificar a semana epidemiológica de pico de um ano indicado</field>
+        <field name="tempo_alvo">3</field>
+    </record>
+    <record id="tarefa_u4" model="dengue.tarefa">
+        <field name="name">U4</field>
+        <field
+            name="descricao"
+        >Montar a tabela dinâmica por região e UF e informar a região com maior número de casos em um ano indicado</field>
+        <field name="tempo_alvo">4</field>
+    </record>
+    <record id="tarefa_u5" model="dengue.tarefa">
+        <field name="name">U5</field>
+        <field
+            name="descricao"
+        >Comparar a proporção de confirmação laboratorial entre duas UFs indicadas</field>
+        <field name="tempo_alvo">4</field>
+    </record>
+    <record id="tarefa_u6" model="dengue.tarefa">
+        <field name="name">U6</field>
+        <field
+            name="descricao"
+        >Acessar o módulo com o perfil de leitura e tentar editar um registro</field>
+        <field name="tempo_alvo">2</field>
+    </record>
+</odoo>

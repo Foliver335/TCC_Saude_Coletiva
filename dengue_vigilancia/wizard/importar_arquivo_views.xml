@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_importar_arquivo_view_form" model="ir.ui.view">
+        <field name="name">dengue.importar.arquivo.form</field>
+        <field name="model">dengue.importar.arquivo</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="tipo" widget="radio" />
+                    <field
+                        name="municipio_id"
+                        invisible="tipo != 'infodengue'"
+                        required="tipo == 'infodengue'"
+                    />
+                    <field
+                        name="arquivo"
+                        invisible="tipo == 'alerta'"
+                        required="tipo in ('sim', 'sih')"
+                    />
+                    <field
+                        name="ano_inicial"
+                        invisible="tipo not in ('infodengue', 'alerta')"
+                    />
+                    <field
+                        name="ano_final"
+                        invisible="tipo not in ('infodengue', 'alerta')"
+                    />
+                    <field name="uf" invisible="tipo != 'alerta'" />
+                </group>
+                <footer>
+                    <button
+                        name="action_confirmar"
+                        type="object"
+                        string="Confirmar"
+                        class="btn-primary"
+                    />
+                    <button special="cancel" string="Cancelar" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="dengue_importar_arquivo_action" model="ir.actions.act_window">
+        <field name="name">Fontes complementares e alertas</field>
+        <field name="res_model">dengue.importar.arquivo</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

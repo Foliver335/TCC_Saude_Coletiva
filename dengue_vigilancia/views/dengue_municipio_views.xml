@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_municipio_view_list" model="ir.ui.view">
+        <field name="name">dengue.municipio.list</field>
+        <field name="model">dengue.municipio</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="codigo" />
+                <field name="name" />
+                <field name="uf" />
+                <field name="regiao" />
+            </list>
+        </field>
+    </record>
+
+    <record id="dengue_municipio_view_form" model="ir.ui.view">
+        <field name="name">dengue.municipio.form</field>
+        <field name="model">dengue.municipio</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0">
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="codigo" />
+                        <field name="codigo6" />
+                        <field name="uf" />
+                        <field name="regiao" />
+                    </group>
+                    <field name="populacao_ids">
+                        <list editable="bottom">
+                            <field name="ano" options="{'format': false}" />
+                            <field name="populacao" />
+                            <field name="fonte" />
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dengue_municipio_view_search" model="ir.ui.view">
+        <field name="name">dengue.municipio.search</field>
+        <field name="model">dengue.municipio</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="codigo" />
+                <field name="uf" />
+                <group>
+                    <filter name="grupo_uf" string="UF" context="{'group_by': 'uf'}" />
+                    <filter
+                        name="grupo_regiao"
+                        string="Região"
+                        context="{'group_by': 'regiao'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dengue_municipio_action" model="ir.actions.act_window">
+        <field name="name">Municípios</field>
+        <field name="res_model">dengue.municipio</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_qualidade_view_list" model="ir.ui.view">
+        <field name="name">dengue.qualidade.list</field>
+        <field name="model">dengue.qualidade</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="ano" options="{'format': false}" />
+                <field name="uf" />
+                <field name="variavel" />
+                <field name="total" />
+                <field name="incompletos" />
+            </list>
+        </field>
+    </record>
+
+    <record id="dengue_qualidade_view_pivot" model="ir.ui.view">
+        <field name="name">dengue.qualidade.pivot</field>
+        <field name="model">dengue.qualidade</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="variavel" type="row" />
+                <field name="ano" type="col" />
+                <field name="incompletos" type="measure" />
+                <field name="total" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="dengue_qualidade_view_search" model="ir.ui.view">
+        <field name="name">dengue.qualidade.search</field>
+        <field name="model">dengue.qualidade</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="ano" />
+                <field name="uf" />
+                <field name="variavel" />
+                <group>
+                    <filter
+                        name="grupo_ano"
+                        string="Ano"
+                        context="{'group_by': 'ano'}"
+                    />
+                    <filter
+                        name="grupo_regiao"
+                        string="Região"
+                        context="{'group_by': 'regiao'}"
+                    />
+                    <filter name="grupo_uf" string="UF" context="{'group_by': 'uf'}" />
+                    <filter
+                        name="grupo_variavel"
+                        string="Variável"
+                        context="{'group_by': 'variavel'}"
+                    />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dengue_qualidade_action" model="ir.actions.act_window">
+        <field name="name">Completude dos campos</field>
+        <field name="res_model">dengue.qualidade</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+</odoo>
