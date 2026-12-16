@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_alerta_view_list" model="ir.ui.view">
+        <field name="name">dengue.alerta.list</field>
+        <field name="model">dengue.alerta</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="ano" options="{'format': false}" />
+                <field name="semana" />
+                <field name="name" />
+                <field name="casos" />
+                <field name="mediana" />
+                <field name="q3" />
+                <field name="incidencia_4s" />
+                <field
+                    name="nivel"
+                    widget="badge"
+                    decoration-danger="nivel == 'epidemia'"
+                    decoration-warning="nivel in ('alerta', 'atencao')"
+                    decoration-success="nivel == 'esperado'"
+                />
+            </list>
+        </field>
+    </record>
+
+    <record id="dengue_alerta_view_search" model="ir.ui.view">
+        <field name="name">dengue.alerta.search</field>
+        <field name="model">dengue.alerta</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+                <field name="ano" />
+                <field name="semana" />
+                <field name="uf" />
+                <filter
+                    name="alertas"
+                    string="Em alerta ou epidemia"
+                    domain="[('nivel', 'in', ('alerta', 'epidemia'))]"
+                />
+                <group>
+                    <filter
+                        name="grupo_ano"
+                        string="Ano"
+                        context="{'group_by': 'ano'}"
+                    />
+                    <filter
+                        name="grupo_nivel"
+                        string="Nível"
+                        context="{'group_by': 'nivel'}"
+                    />
+                    <filter name="grupo_uf" string="UF" context="{'group_by': 'uf'}" />
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="dengue_alerta_action" model="ir.actions.act_window">
+        <field name="name">Alertas</field>
+        <field name="res_model">dengue.alerta</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

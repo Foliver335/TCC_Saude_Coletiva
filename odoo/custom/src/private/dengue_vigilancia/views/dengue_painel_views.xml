@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_painel_action" model="ir.actions.client">
+        <field name="name">Painéis</field>
+        <field name="tag">dengue_vigilancia.painel</field>
+    </record>
+</odoo>

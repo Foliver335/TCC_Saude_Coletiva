@@ -1,0 +1,10 @@
+git+https://github.com/OCA/openupgradelib.git@master
+unicodecsv
+unidecode
+# dengue_vigilancia
+pandas==2.2.3
+numpy==1.26.4
+plotly==5.24.1
+folium==0.19.4
+dbfread==2.0.7
+pyarrow==17.0.0
