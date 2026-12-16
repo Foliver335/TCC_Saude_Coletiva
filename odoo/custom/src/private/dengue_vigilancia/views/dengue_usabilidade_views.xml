@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="dengue_usabilidade_view_list" model="ir.ui.view">
+        <field name="name">dengue.usabilidade.list</field>
+        <field name="model">dengue.usabilidade</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="data" />
+                <field name="perfil" />
+                <field name="experiencia" avg="Média" />
+                <field name="eficacia" avg="Média" />
+                <field name="satisfacao" avg="Média" />
+            </list>
+        </field>
+    </record>
+
+    <record id="dengue_usabilidade_view_form" model="ir.ui.view">
+        <field name="name">dengue.usabilidade.form</field>
+        <field name="model">dengue.usabilidade</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" />
+                            <field name="consentimento" />
+                            <field name="data" />
+                        </group>
+                        <group>
+                            <field name="perfil" />
+                            <field name="experiencia" />
+                            <field name="eficacia" />
+                            <field name="satisfacao" />
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Tarefas" name="tarefas">
+                            <field name="tarefa_ids">
+                                <list editable="bottom" create="0" delete="0">
+                                    <field name="tarefa_id" readonly="1" />
+                                    <field name="descricao" />
+                                    <field name="tempo_alvo" />
+                                    <button
+                                        name="action_iniciar"
+                                        type="object"
+                                        string="Iniciar"
+                                        icon="fa-play"
+                                    />
+                                    <button
+                                        name="action_parar"
+                                        type="object"
+                                        string="Parar"
+                                        icon="fa-stop"
+                                    />
+                                    <field name="inicio" column_invisible="1" />
+                                    <field name="minutos" />
+                                    <field name="resultado" />
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Satisfação (1 a 5)" name="satisfacao">
+                            <group class="o_dengue_vigilancia_likert">
+                                <field name="s1" />
+                                <field name="s2" />
+                                <field name="s3" />
+                                <field name="s4" />
+                                <field name="s5" />
+                                <field name="s6" />
+                                <field name="s7" />
+                                <field name="s8" />
+                                <field name="s9" />
+                                <field name="s10" />
+                            </group>
+                        </page>
+                        <page string="Perguntas abertas" name="abertas">
+                            <group>
+                                <field name="dificuldades" />
+                                <field name="faltou" />
+                                <field name="sugestoes" />
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dengue_usabilidade_tarefa_view_pivot" model="ir.ui.view">
+        <field name="name">dengue.usabilidade.tarefa.pivot</field>
+        <field name="model">dengue.usabilidade.tarefa</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="tarefa_id" type="row" />
+                <field name="resultado" type="col" />
+                <field name="minutos" type="measure" />
+            </pivot>
+        </field>
+    </record>
+
+    <record id="dengue_usabilidade_action" model="ir.actions.act_window">
+        <field name="name">Sessões de usabilidade</field>
+        <field name="res_model">dengue.usabilidade</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="dengue_usabilidade_tarefa_action" model="ir.actions.act_window">
+        <field name="name">Resultado por tarefa</field>
+        <field name="res_model">dengue.usabilidade.tarefa</field>
+        <field name="view_mode">pivot</field>
+    </record>
+</odoo>
